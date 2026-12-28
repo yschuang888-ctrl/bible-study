@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="圣经研读">
+<meta name="theme-color" content="#3a4a5a">
+<title>圣经研读 · 旧约先知与人物</title>
+<style>
+:root {
+  --bg: #f7f9fb;
+  --card: #ffffff;
+  --text: #1f2a30;
+  --muted: #5f6f77;
+  --accent: #2c5f7c;
+  --accent-soft: #4a6b7c;
+  --border: #dde5ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12181c;
+    --card: #1c2429;
+    --text: #e3e9ed;
+    --muted: #9aaab2;
+    --accent: #7fb3cc;
+    --accent-soft: #6a94a8;
+    --border: #2e3a42;
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "PingFang SC", "PingFang TC",
+               "Microsoft YaHei", "Microsoft JhengHei",
+               "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px calc(40px + env(safe-area-inset-bottom));
+}
+.hero {
+  text-align: center;
+  padding: 16px 0 24px;
+}
+.hero .cross {
+  font-size: 2.2em;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.hero h1 {
+  font-size: 1.6em;
+  margin: 0 0 6px;
+  color: var(--accent);
+  letter-spacing: .04em;
+}
+.hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .95em;
+}
+.intro-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+.intro-card p {
+  margin: 8px 0;
+  font-size: .95em;
+  color: var(--text);
+}
+.intro-card p:first-child { margin-top: 0; }
+.intro-card p:last-child { margin-bottom: 0; }
+h2.section {
+  font-size: .95em;
+  color: var(--muted);
+  margin: 28px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.entry {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .15s, transform .1s;
+}
+.entry:hover, .entry:active {
+  border-color: var(--accent);
+}
+.entry:active { transform: scale(.99); }
+.entry .title {
+  font-size: 1.05em;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.entry .title .arrow {
+  color: var(--muted);
+  font-size: .9em;
+  flex-shrink: 0;
+}
+.entry .desc {
+  font-size: .88em;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.55;
+}
+.entry .tags {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.entry .tag {
+  font-size: .75em;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.entry.primary .title { color: var(--accent); }
+.entry.alt .title { color: var(--accent-soft); }
+.entry.legacy .title { color: var(--muted); }
+.entry.legacy {
+  background: var(--bg);
+}
+.howto {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-top: 8px;
+  font-size: .92em;
+  color: var(--text);
+}
+.howto ol {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+.howto li { margin: 6px 0; }
+.howto code {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: .9em;
+  color: var(--accent);
+}
+footer {
+  margin-top: 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: .8em;
+  line-height: 1.6;
+}
+footer a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+}
+</style>
+</head>
+<body>
+<main>
+
+  <div class="hero">
+    <div class="cross">✝</div>
+    <h1>圣经研读</h1>
+    <p>旧约先知与人物 · 移动端查经工具</p>
+  </div>
+
+  <div class="intro-card">
+    <p>这里收录几份移动端查经材料，按人物与主题整理，配合和合本经文、历史背景、属灵教导与研读问题，适合小组查经与个人灵修。</p>
+    <p>所有页面均为<strong>单文件 HTML</strong>，完全离线可用，可保存到手机或添加到主屏幕，像 App 一样打开。</p>
+  </div>
+
+  <h2 class="section">先知查经</h2>
+
+  <a class="entry primary" href="prophets_mobile_hans.html">
+    <div class="title">
+      <span>简体版 · 先知查经</span>
+      <span class="arrow">›</span>
+    </div>
+    <p class="desc">按先知与君王筛选，涵盖列王纪上、列王纪下、历代志上、历代志下中 36 段先知事迹，共 23 位先知、22 位君王、912 节经文。</p>
+    <div class="tags">
+      <span class="tag">36 条</span>
+      <span class="tag">912 节</span>
+      <span class="tag">简体</span>
+    </div>
+  </a>
+
+  <a class="entry alt" href="prophets_mobile_hant.html">
+    <div class="title">
+      <span>繁體版 · 先知查經</span>
+      <span class="arrow">›</span>
+    </div>
+    <p class="desc">與簡體版內容相同，經文、屬靈教導與研讀問題均為繁體。同為 36 條、23 位先知、22 位君王、912 節經文。</p>
+    <div class="tags">
+      <span class="tag">36 條</span>
+      <span class="tag">912 節</span>
+      <span class="tag">繁體</span>
+    </div>
+  </a>
+
+  <h2 class="section">人物研读</h2>
+
+  <a class="entry legacy" href="combined_mobile.html">
+    <div class="title">
+      <span>以利亚 &amp; 大卫 · 人物研读</span>
+      <span class="arrow">›</span>
+    </div>
+    <p class="desc">按人物弧线组织的深度研读：以利亚（隐藏 → 对决 → 崩溃 → 重建 → 传承）与大卫（受膏 → 逃亡 → 作王 → 立约 → 失败 → 预备）。顶部标签页切换。</p>
+    <div class="tags">
+      <span class="tag">以利亚</span>
+      <span class="tag">大卫</span>
+      <span class="tag">简体</span>
+    </div>
+  </a>
+
+  <h2 class="section">使用说明</h2>
+
+  <div class="howto">
+    <ol>
+      <li><strong>打开</strong>：点击上面任意一个入口，进入该版页面。</li>
+      <li><strong>筛选</strong>：先知页顶部有「先知」与「君王」两个下拉，选其一后君王选项会自动随之变化；选「全部」查看完整条目。</li>
+      <li><strong>展开</strong>：点击任一条目卡片即可展开，看到历史背景、属灵教导、观察问题、反思应用，以及和合本经文。</li>
+      <li><strong>字号</strong>：右上角 A− / A+ 调整字号，设置会记住。</li>
+      <li><strong>复制</strong>：每条底部有「复制本段」，复制含问题与教导的完整文字，方便发到群里或贴进笔记。</li>
+      <li><strong>离线</strong>：如需离线使用，把 .html 文件下载到手机，用浏览器打开即可。</li>
+      <li><strong>添加到主屏幕</strong>：iPhone 用 Safari 打开 → 分享 → 添加到主屏幕；Android 用 Chrome 打开 → 菜单 → 添加到主屏幕。之后点桌面图标即像 App 打开。</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>经文来自 <a href="https://bible-api.com" target="_blank" rel="noopener">bible-api.com</a>（和合本 cuv）</p>
+    <p>本页为静态 HTML，可离线保存与分享。</p>
+  </footer>
+
+</main>
+</body>
+</html>
